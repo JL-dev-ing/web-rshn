@@ -183,7 +183,7 @@ function iniciarFormulario() {
     let valido = true;
     Object.entries(REGLAS).forEach(([campo, regla]) => {
       const control = formulario.elements[campo];
-      const resultado = regla(control.value);
+      const resultado = regla(control.value.trim());
       const error = formulario.querySelector(`[data-error="${campo}"]`);
       if (resultado === true) {
         control.removeAttribute("aria-invalid");
