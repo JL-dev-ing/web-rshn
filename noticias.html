@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Noticias | Red de Salud Huaylas Norte</title>
+  <meta name="description" content="Noticias, campañas y convocatorias de la Red">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body data-pagina="noticias">
+  <header class="encabezado">
+    <div class="contenedor">
+      <a class="marca" href="index.html">
+        <img src="img/logo.svg" alt="" width="40" height="40">
+        <span>Red de Salud Huaylas Norte<small>Dirección de Red · Caraz</small></span>
+      </a>
+      <button class="boton-menu" type="button" aria-expanded="false" aria-controls="menu-principal">☰ Menú</button>
+      <nav class="menu" id="menu-principal" aria-label="Menú principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="noticias.html" aria-current="page">Noticias</a></li>
+          <li><a href="cronograma.html">Cronograma</a></li>
+          <li><a href="contactanos.html">Contáctanos</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <h1 class="titulo-pagina">Noticias</h1>
+    <p class="descripcion-pagina">Campañas de salud, convocatorias y comunicados de la Red. Use los botones para filtrar por categoría.</p>
+    <div class="filtros" role="group" aria-label="Filtrar noticias por categoría">
+      <button class="filtro" type="button" data-categoria="todas" aria-pressed="true">Todas</button>
+      <button class="filtro" type="button" data-categoria="campanas" aria-pressed="false">Campañas</button>
+      <button class="filtro" type="button" data-categoria="convocatorias" aria-pressed="false">Convocatorias</button>
+      <button class="filtro" type="button" data-categoria="prevencion" aria-pressed="false">Prevención</button>
+      <button class="filtro" type="button" data-categoria="institucional" aria-pressed="false">Institucional</button>
+    </div>
+    <div class="rejilla" id="lista-noticias"></div>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p>Dirección de Red de Salud Huaylas Norte · Jr. Mariano Melgar N.º 114, Caraz – Huaylas, Áncash</p>
+      <p>Prototipo académico · <span id="version">v0.1.0</span></p>
+    </div>
+  </footer>
+  <script src="js/main.js"></script>
+</body>
+</html>
