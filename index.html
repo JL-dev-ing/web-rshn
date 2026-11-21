@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inicio | Red de Salud Huaylas Norte</title>
+  <meta name="description" content="Portal informativo de la Red de Salud Huaylas Norte">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body data-pagina="inicio">
+  <header class="encabezado">
+    <div class="contenedor">
+      <a class="marca" href="index.html">
+        <img src="img/logo.svg" alt="" width="40" height="40">
+        <span>Red de Salud Huaylas Norte<small>Dirección de Red · Caraz</small></span>
+      </a>
+      <button class="boton-menu" type="button" aria-expanded="false" aria-controls="menu-principal">☰ Menú</button>
+      <nav class="menu" id="menu-principal" aria-label="Menú principal">
+        <ul>
+          <li><a href="index.html" aria-current="page">Inicio</a></li>
+          <li><a href="noticias.html">Noticias</a></li>
+          <li><a href="cronograma.html">Cronograma</a></li>
+          <li><a href="contactanos.html">Contáctanos</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="portada">
+    <div class="contenedor">
+      <h1>Información de salud de la Red, en un solo lugar</h1>
+      <p>Noticias, campañas, convocatorias y el cronograma de actividades de los establecimientos de la Red de Salud Huaylas Norte, junto con el directorio para comunicarse con cada área.</p>
+      <div class="accesos">
+        <a class="acceso" href="noticias.html"><strong>📰 Noticias</strong><span>Campañas, convocatorias y comunicados</span></a>
+        <a class="acceso" href="cronograma.html"><strong>📅 Cronograma</strong><span>Actividades por mes y establecimiento</span></a>
+        <a class="acceso" href="contactanos.html"><strong>📞 Contáctanos</strong><span>Directorio, mapa y formulario</span></a>
+      </div>
+    </div>
+  </section>
+
+  <main class="contenedor">
+    <section class="seccion">
+      <h2>Últimas noticias</h2>
+      <div class="rejilla" id="lista-noticias" data-limite="3"></div>
+    </section>
+    <section class="seccion">
+      <h2>Próximas actividades</h2>
+      <div class="lista-actividades" id="lista-actividades" data-limite="3"></div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p>Dirección de Red de Salud Huaylas Norte · Jr. Mariano Melgar N.º 114, Caraz – Huaylas, Áncash</p>
+      <p>Prototipo académico · <span id="version">v0.1.0</span></p>
+    </div>
+  </footer>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,331 @@
+/* ==========================================================
+   Página web informativa – Red de Salud Huaylas Norte
+   Hoja de estilos principal (diseño responsive)
+   ========================================================== */
+
+:root {
+  --color-oscuro: #0b2f3a;
+  --color-primario: #0f766e;
+  --color-primario-claro: #e3f4f1;
+  --color-acento: #f59e0b;
+  --color-acento-oscuro: #b45309;
+  --color-texto: #1f2937;
+  --color-texto-suave: #5b6b73;
+  --color-borde: #d9e7e4;
+  --color-fondo: #f7fbfa;
+  --color-error: #b91c1c;
+  --color-exito: #047857;
+  --radio: 12px;
+  --sombra: 0 2px 10px rgba(11, 47, 58, 0.08);
+  --ancho-max: 1120px;
+  --fuente: "Segoe UI", Calibri, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--fuente);
+  color: var(--color-texto);
+  background: var(--color-fondo);
+  line-height: 1.5;
+}
+
+a { color: var(--color-primario); }
+img { max-width: 100%; display: block; }
+
+.contenedor {
+  width: min(100% - 32px, var(--ancho-max));
+  margin-inline: auto;
+}
+
+/* ---------- Encabezado y menú ---------- */
+.encabezado {
+  background: var(--color-oscuro);
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.encabezado .contenedor {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 68px;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.marca img { width: 40px; height: 40px; }
+.marca small { display: block; font-weight: 400; color: #b8ddd7; font-size: 0.78rem; }
+
+.menu ul {
+  list-style: none;
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+}
+
+.menu a {
+  display: block;
+  padding: 8px 14px;
+  border-radius: 999px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.menu a:hover,
+.menu a[aria-current="page"] { background: var(--color-primario); }
+
+.boton-menu {
+  display: none;
+  background: transparent;
+  border: 1px solid #9fc9c3;
+  color: #fff;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+/* ---------- Portada ---------- */
+.portada {
+  background: linear-gradient(135deg, var(--color-oscuro), var(--color-primario));
+  color: #fff;
+  padding: 56px 0;
+}
+
+.portada h1 { font-size: clamp(1.7rem, 4vw, 2.6rem); margin: 0 0 12px; line-height: 1.2; }
+.portada p { max-width: 640px; color: #e3f4f1; margin: 0 0 24px; }
+
+.accesos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.acceso {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: var(--radio);
+  padding: 16px;
+  color: #fff;
+  text-decoration: none;
+}
+
+.acceso strong { display: block; font-size: 1.1rem; }
+.acceso span { color: #d1ece8; font-size: 0.9rem; }
+.acceso:hover { background: rgba(255, 255, 255, 0.18); }
+
+/* ---------- Secciones ---------- */
+main { padding: 32px 0 48px; }
+
+.titulo-pagina { margin: 0 0 4px; color: var(--color-oscuro); font-size: 1.9rem; }
+.descripcion-pagina { margin: 0 0 24px; color: var(--color-texto-suave); }
+
+.seccion { margin-bottom: 40px; }
+.seccion h2 { color: var(--color-oscuro); margin: 0 0 16px; }
+
+/* ---------- Filtros ---------- */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+  align-items: end;
+}
+
+.filtro {
+  border: 1px solid var(--color-borde);
+  background: #fff;
+  color: var(--color-texto);
+  padding: 8px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.filtro[aria-pressed="true"] {
+  background: var(--color-primario);
+  border-color: var(--color-primario);
+  color: #fff;
+}
+
+.campo-filtro { display: flex; flex-direction: column; gap: 4px; font-size: 0.9rem; font-weight: 600; }
+
+select, input, textarea {
+  font: inherit;
+  padding: 9px 12px;
+  border: 1px solid #b8ccc8;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--color-texto);
+}
+
+/* ---------- Tarjetas de noticias ---------- */
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.tarjeta {
+  background: #fff;
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.tarjeta .franja {
+  height: 120px;
+  display: grid;
+  place-items: center;
+  font-size: 2.6rem;
+  background: var(--color-primario-claro);
+}
+
+.tarjeta .cuerpo { padding: 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.tarjeta h3 { margin: 0; font-size: 1.05rem; color: var(--color-oscuro); }
+.tarjeta p { margin: 0; color: var(--color-texto-suave); font-size: 0.93rem; }
+.tarjeta .meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; color: var(--color-texto-suave); margin-top: auto; }
+
+.etiqueta {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: var(--color-primario-claro);
+  color: var(--color-primario);
+}
+
+.etiqueta.campanas { background: #fef3c7; color: var(--color-acento-oscuro); }
+.etiqueta.convocatorias { background: #e0e7ff; color: #3730a3; }
+.etiqueta.prevencion { background: #dcfce7; color: #166534; }
+
+/* ---------- Cronograma ---------- */
+.lista-actividades { display: flex; flex-direction: column; gap: 12px; }
+
+.actividad {
+  display: grid;
+  grid-template-columns: 86px 1fr;
+  gap: 16px;
+  background: #fff;
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  padding: 14px;
+  align-items: center;
+}
+
+.fecha-bloque {
+  background: var(--color-oscuro);
+  color: #fff;
+  border-radius: 10px;
+  text-align: center;
+  padding: 8px 4px;
+  line-height: 1.1;
+}
+
+.fecha-bloque strong { display: block; font-size: 1.6rem; }
+.fecha-bloque span { font-size: 0.8rem; text-transform: uppercase; color: #b8ddd7; }
+.actividad h3 { margin: 0 0 4px; font-size: 1rem; color: var(--color-oscuro); }
+.actividad p { margin: 0; font-size: 0.9rem; color: var(--color-texto-suave); }
+
+.mensaje-vacio {
+  background: #fff;
+  border: 1px dashed #9fc9c3;
+  border-radius: var(--radio);
+  padding: 24px;
+  text-align: center;
+  color: var(--color-texto-suave);
+}
+
+/* ---------- Contáctanos ---------- */
+.dos-columnas { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 24px; }
+
+.tabla-directorio {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: var(--radio);
+  overflow: hidden;
+  box-shadow: var(--sombra);
+  font-size: 0.92rem;
+}
+
+.tabla-directorio th { background: var(--color-oscuro); color: #fff; text-align: left; padding: 10px 12px; }
+.tabla-directorio td { padding: 9px 12px; border-bottom: 1px solid var(--color-borde); }
+
+.mapa { width: 100%; height: 260px; border: 0; border-radius: var(--radio); box-shadow: var(--sombra); background: var(--color-primario-claro); }
+
+.formulario {
+  background: #fff;
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.formulario label { font-weight: 600; font-size: 0.92rem; display: flex; flex-direction: column; gap: 4px; }
+.formulario .error { color: var(--color-error); font-size: 0.82rem; font-weight: 400; min-height: 1em; }
+.formulario [aria-invalid="true"] { border-color: var(--color-error); background: #fef2f2; }
+
+.boton {
+  background: var(--color-primario);
+  color: #fff;
+  border: 0;
+  border-radius: 8px;
+  padding: 11px 18px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.boton:hover { background: var(--color-oscuro); }
+
+.aviso { border-radius: 8px; padding: 12px; font-size: 0.92rem; }
+.aviso.exito { background: #d1fae5; color: var(--color-exito); }
+.aviso.error { background: #fee2e2; color: var(--color-error); }
+
+/* ---------- Pie de página ---------- */
+.pie {
+  background: var(--color-oscuro);
+  color: #b8ddd7;
+  padding: 24px 0;
+  font-size: 0.88rem;
+}
+
+.pie .contenedor { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.pie a { color: #fff; }
+
+/* ---------- Diseño responsive ---------- */
+@media (max-width: 900px) {
+  .rejilla { grid-template-columns: repeat(2, 1fr); }
+  .dos-columnas { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .boton-menu { display: block; }
+  .menu { display: none; position: absolute; top: 68px; left: 0; right: 0; background: var(--color-oscuro); padding: 8px 16px 16px; }
+  .menu.abierto { display: block; }
+  .menu ul { flex-direction: column; }
+  .rejilla, .accesos { grid-template-columns: 1fr; }
+  .actividad { grid-template-columns: 70px 1fr; }
+  .portada { padding: 36px 0; }
+}
