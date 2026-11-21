@@ -18,9 +18,10 @@ const NOMBRES_CATEGORIA = {
 
 /* ---------- Utilidades ---------- */
 
-// Convierte "AAAA-MM-DD" en un objeto Date.
+// Convierte "AAAA-MM-DD" en una fecha local (sin desfase por zona horaria).
 function crearFecha(texto) {
-  return new Date(texto);
+  const [anio, mes, dia] = texto.split("-").map(Number);
+  return new Date(anio, mes - 1, dia);
 }
 
 function formatearFecha(texto) {
