@@ -60,8 +60,60 @@ function iniciarMenu() {
   });
 }
 
+/* ---------- Noticias ---------- */
+
+function tarjetaNoticia(noticia) {
+  return `
+    <article class="tarjeta">
+      <div class="franja" aria-hidden="true">${ICONOS[noticia.categoria] || "📰"}</div>
+      <div class="cuerpo">
+        <span class="etiqueta ${noticia.categoria}">${NOMBRES_CATEGORIA[noticia.categoria]}</span>
+        <h3>${escapar(noticia.titulo)}</h3>
+        <p>${escapar(noticia.resumen)}</p>
+        <div class="meta">
+          <time datetime="${noticia.fecha}">${formatearFecha(noticia.fecha)}</time>
+          <span>${escapar(noticia.fuente)}</span>
+        </div>
+      </div>
+    </article>`;
+}
+
+function ordenarPorFechaDesc(lista) {
+  return [...lista].sort((a, b) => crearFecha(b.fecha) - crearFecha(a.fecha));
+}
+
+async function iniciarNoticias() {
+  const contenedor = document.querySelector("#lista-noticias");
+  if (!contenedor) return;
+  try {
+    const noticias = ordenarPorFechaDesc(await cargarDatos("noticias.json"));
+    const limite = Number(contenedor.dataset.limite) || noticias.length;
+    const pintar = (categoria) => {
+      const filtradas = categoria === "todas"
+        ? noticias
+        : noticias.filter((n) => n.categoria === categoria);
+      contenedor.innerHTML = filtradas.length
+        ? filtradas.slice(0, limite).map(tarjetaNoticia).join("")
+        : `<p class="mensaje-vacio">No hay noticias en esta categoría.</p>`;
+    };
+    document.querySelectorAll(".filtro[data-categoria]").forEach((boton) => {
+      boton.addEventListener("click", () => {
+        document.querySelectorAll(".filtro[data-categoria]")
+          .forEach((b) => b.setAttribute("aria-pressed", "false"));
+        boton.setAttribute("aria-pressed", "true");
+        pintar(boton.dataset.categoria);
+      });
+    });
+    pintar("todas");
+  } catch (error) {
+    console.error(error);
+    mostrarErrorDeCarga(contenedor);
+  }
+}
+
 /* ---------- Inicio ---------- */
 
 document.addEventListener("DOMContentLoaded", () => {
   iniciarMenu();
+  iniciarNoticias();
 });
