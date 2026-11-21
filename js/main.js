@@ -161,10 +161,58 @@ async function iniciarCronograma() {
   }
 }
 
+/* ---------- Formulario de contacto ---------- */
+
+const REGLAS = {
+  nombre: (v) => v.length >= 3 || "Ingrese su nombre (mínimo 3 letras).",
+  correo: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) || "Ingrese un correo válido.",
+  asunto: (v) => v !== "" || "Seleccione un asunto.",
+  mensaje: (v) => v.length >= 10 || "Escriba un mensaje de al menos 10 caracteres."
+};
+
+function iniciarFormulario() {
+  const formulario = document.querySelector("#formulario-contacto");
+  if (!formulario) return;
+  const aviso = document.querySelector("#aviso-formulario");
+
+  formulario.addEventListener("submit", (evento) => {
+    evento.preventDefault();
+    let valido = true;
+    Object.entries(REGLAS).forEach(([campo, regla]) => {
+      const control = formulario.elements[campo];
+      const resultado = regla(control.value);
+      const error = formulario.querySelector(`[data-error="${campo}"]`);
+      if (resultado === true) {
+        control.removeAttribute("aria-invalid");
+        error.textContent = "";
+      } else {
+        valido = false;
+        control.setAttribute("aria-invalid", "true");
+        error.textContent = resultado;
+      }
+    });
+
+    if (!valido) {
+      aviso.className = "aviso error";
+      aviso.textContent = "Revise los campos marcados en rojo.";
+      return;
+    }
+    // El sitio es estático: no guarda datos en un servidor.
+    // Se prepara un correo para que el ciudadano lo envíe desde su aplicación.
+    const datos = Object.fromEntries(new FormData(formulario));
+    const cuerpo = encodeURIComponent(`${datos.mensaje.trim()}\n\n${datos.nombre.trim()} – ${datos.correo.trim()}`);
+    aviso.className = "aviso exito";
+    aviso.innerHTML = `Gracias, ${escapar(datos.nombre.trim())}. Su mensaje está listo:
+      <a href="mailto:${formulario.dataset.destino}?subject=${encodeURIComponent(datos.asunto)}&body=${cuerpo}">enviar por correo</a>.`;
+    formulario.reset();
+  });
+}
+
 /* ---------- Inicio ---------- */
 
 document.addEventListener("DOMContentLoaded", () => {
   iniciarMenu();
   iniciarNoticias();
   iniciarCronograma();
+  iniciarFormulario();
 });
