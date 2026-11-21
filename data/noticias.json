@@ -1,0 +1,50 @@
+[
+  {
+    "id": "N-001",
+    "titulo": "Campaña de vacunación contra la influenza en Caraz",
+    "resumen": "Los establecimientos de la Red vacunan a adultos mayores, gestantes y niños menores de 5 años. Acérquese con su DNI.",
+    "categoria": "campanas",
+    "fecha": "2026-11-18",
+    "fuente": "Salud de las Personas"
+  },
+  {
+    "id": "N-002",
+    "titulo": "Convocatoria CAS para personal asistencial",
+    "resumen": "Se convoca a profesionales de enfermería y obstetricia para los establecimientos de la Red. Revise las bases y el cronograma.",
+    "categoria": "convocatorias",
+    "fecha": "2026-11-15",
+    "fuente": "Recursos Humanos"
+  },
+  {
+    "id": "N-003",
+    "titulo": "Medidas de prevención ante la temporada de lluvias",
+    "resumen": "Recomendaciones para el consumo de agua segura y la prevención de enfermedades diarreicas e infecciones respiratorias.",
+    "categoria": "prevencion",
+    "fecha": "2026-11-10",
+    "fuente": "Salud Ambiental"
+  },
+  {
+    "id": "N-004",
+    "titulo": "Nuevo horario de atención en la sede de la Red",
+    "resumen": "Mesa de partes atiende de lunes a viernes de 8:00 a 16:45. Los trámites también pueden iniciarse por correo.",
+    "categoria": "institucional",
+    "fecha": "2026-11-03",
+    "fuente": "Dirección Ejecutiva"
+  },
+  {
+    "id": "N-005",
+    "titulo": "Campaña de despistaje de anemia en niños",
+    "resumen": "Tamizaje gratuito de hemoglobina para niños de 6 a 35 meses en los centros de salud de la provincia de Huaylas.",
+    "categoria": "campanas",
+    "fecha": "2026-10-28",
+    "fuente": "Salud de las Personas"
+  },
+  {
+    "id": "N-006",
+    "titulo": "Resultados de la convocatoria de serumistas",
+    "resumen": "Se publica la relación de plazas adjudicadas para el SERUMS en los establecimientos de la Red.",
+    "categoria": "convocatorias",
+    "fecha": "2026-10-20",
+    "fuente": "Recursos Humanos"
+  }
+]

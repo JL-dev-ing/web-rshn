@@ -1,0 +1,21 @@
+# Integración continua: valida los datos JSON en cada push y pull request.
+name: Validar datos del sitio
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+      - name: Preparar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Validar noticias y actividades
+        run: node scripts/validar-datos.js

@@ -1,0 +1,58 @@
+[
+  {
+    "id": "A-001",
+    "titulo": "Vacunación casa por casa – influenza",
+    "fecha": "2026-11-23",
+    "horario": "8:00–13:00",
+    "establecimiento": "C.S. Pueblo Libre",
+    "lugar": "Barrios del distrito"
+  },
+  {
+    "id": "A-002",
+    "titulo": "Capacitación en registro HIS para digitadores",
+    "fecha": "2026-11-26",
+    "horario": "9:00–12:00",
+    "establecimiento": "Sede de la Red",
+    "lugar": "Auditorio de la Red, Caraz"
+  },
+  {
+    "id": "A-003",
+    "titulo": "Tamizaje de anemia en niños de 6 a 35 meses",
+    "fecha": "2026-11-28",
+    "horario": "8:00–14:00",
+    "establecimiento": "C.S. Huallanca",
+    "lugar": "Consultorio de CRED"
+  },
+  {
+    "id": "A-004",
+    "titulo": "Feria de salud preventiva",
+    "fecha": "2026-12-04",
+    "horario": "9:00–15:00",
+    "establecimiento": "Hospital de Caraz",
+    "lugar": "Plaza de Armas de Caraz"
+  },
+  {
+    "id": "A-005",
+    "titulo": "Campaña de salud bucal escolar",
+    "fecha": "2026-12-09",
+    "horario": "8:30–12:30",
+    "establecimiento": "C.S. Yuracmarca",
+    "lugar": "I.E. del distrito"
+  },
+  {
+    "id": "A-006",
+    "titulo": "Taller de lavado de manos y agua segura",
+    "fecha": "2026-12-15",
+    "horario": "10:00–12:00",
+    "establecimiento": "P.S. Huata",
+    "lugar": "Local comunal"
+  },
+  {
+    "id": "A-007",
+    "titulo": "Reunión de evaluación de indicadores del año",
+    "fecha": "2027-01-14",
+    "horario": "9:00–17:00",
+    "establecimiento": "Sede de la Red",
+    "lugar": "Auditorio de la Red, Caraz"
+  }
+]
