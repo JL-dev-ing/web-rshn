@@ -111,9 +111,60 @@ async function iniciarNoticias() {
   }
 }
 
+/* ---------- Cronograma de actividades ---------- */
+
+function filaActividad(actividad) {
+  const fecha = crearFecha(actividad.fecha);
+  return `
+    <article class="actividad">
+      <div class="fecha-bloque">
+        <strong>${fecha.getDate()}</strong>
+        <span>${MESES[fecha.getMonth()]} ${fecha.getFullYear()}</span>
+      </div>
+      <div>
+        <h3>${escapar(actividad.titulo)}</h3>
+        <p>${escapar(actividad.establecimiento)} · ${escapar(actividad.horario)} · ${escapar(actividad.lugar)}</p>
+      </div>
+    </article>`;
+}
+
+async function iniciarCronograma() {
+  const contenedor = document.querySelector("#lista-actividades");
+  if (!contenedor) return;
+  try {
+    const actividades = (await cargarDatos("actividades.json"))
+      .sort((a, b) => crearFecha(a.fecha) - crearFecha(b.fecha));
+    const selectorMes = document.querySelector("#filtro-mes");
+    const selectorEst = document.querySelector("#filtro-establecimiento");
+
+    if (selectorEst) {
+      const establecimientos = [...new Set(actividades.map((a) => a.establecimiento))].sort();
+      selectorEst.innerHTML += establecimientos
+        .map((e) => `<option value="${escapar(e)}">${escapar(e)}</option>`).join("");
+    }
+
+    const limite = Number(contenedor.dataset.limite) || actividades.length;
+    const pintar = () => {
+      const mes = selectorMes ? selectorMes.value : "todos";
+      const est = selectorEst ? selectorEst.value : "todos";
+      const filtradas = actividades.filter((a) =>
+        (mes === "todos" || crearFecha(a.fecha).getMonth() === Number(mes)) &&
+        (est === "todos" || a.establecimiento === est));
+      contenedor.innerHTML = filtradas.slice(0, limite).map(filaActividad).join("");
+    };
+
+    [selectorMes, selectorEst].forEach((s) => s && s.addEventListener("change", pintar));
+    pintar();
+  } catch (error) {
+    console.error(error);
+    mostrarErrorDeCarga(contenedor);
+  }
+}
+
 /* ---------- Inicio ---------- */
 
 document.addEventListener("DOMContentLoaded", () => {
   iniciarMenu();
   iniciarNoticias();
+  iniciarCronograma();
 });
