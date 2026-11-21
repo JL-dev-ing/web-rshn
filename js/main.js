@@ -151,7 +151,9 @@ async function iniciarCronograma() {
       const filtradas = actividades.filter((a) =>
         (mes === "todos" || crearFecha(a.fecha).getMonth() === Number(mes)) &&
         (est === "todos" || a.establecimiento === est));
-      contenedor.innerHTML = filtradas.slice(0, limite).map(filaActividad).join("");
+      contenedor.innerHTML = filtradas.length
+        ? filtradas.slice(0, limite).map(filaActividad).join("")
+        : `<p class="mensaje-vacio">No hay actividades programadas para el mes y el establecimiento elegidos.</p>`;
     };
 
     [selectorMes, selectorEst].forEach((s) => s && s.addEventListener("change", pintar));
