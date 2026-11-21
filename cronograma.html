@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cronograma | Red de Salud Huaylas Norte</title>
+  <meta name="description" content="Cronograma de actividades de los establecimientos">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body data-pagina="cronograma">
+  <header class="encabezado">
+    <div class="contenedor">
+      <a class="marca" href="index.html">
+        <img src="img/logo.svg" alt="" width="40" height="40">
+        <span>Red de Salud Huaylas Norte<small>Dirección de Red · Caraz</small></span>
+      </a>
+      <button class="boton-menu" type="button" aria-expanded="false" aria-controls="menu-principal">☰ Menú</button>
+      <nav class="menu" id="menu-principal" aria-label="Menú principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="noticias.html">Noticias</a></li>
+          <li><a href="cronograma.html" aria-current="page">Cronograma</a></li>
+          <li><a href="contactanos.html">Contáctanos</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <h1 class="titulo-pagina">Cronograma de actividades</h1>
+    <p class="descripcion-pagina">Campañas, capacitaciones y actividades programadas en los establecimientos de la Red.</p>
+    <div class="filtros">
+      <label class="campo-filtro">Mes
+        <select id="filtro-mes">
+          <option value="todos">Todos los meses</option>
+          <option value="10">Noviembre</option>
+          <option value="11">Diciembre</option>
+          <option value="0">Enero</option>
+        </select>
+      </label>
+      <label class="campo-filtro">Establecimiento
+        <select id="filtro-establecimiento">
+          <option value="todos">Todos los establecimientos</option>
+        </select>
+      </label>
+    </div>
+    <div class="lista-actividades" id="lista-actividades"></div>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p>Dirección de Red de Salud Huaylas Norte · Jr. Mariano Melgar N.º 114, Caraz – Huaylas, Áncash</p>
+      <p>Prototipo académico · <span id="version">v0.1.0</span></p>
+    </div>
+  </footer>
+  <script src="js/main.js"></script>
+</body>
+</html>
