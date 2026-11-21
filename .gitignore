@@ -1,0 +1,14 @@
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+
+# Archivos temporales y respaldos
+*.tmp
+*.bak
+*~
+
+# Dependencias y credenciales (nunca se versionan)
+node_modules/
+.env

@@ -1,0 +1,9 @@
+# Seguridad básica del sitio en el hosting (Apache / cPanel)
+Options -Indexes
+
+# Bloquea el acceso a la carpeta .git y a archivos internos del repositorio
+RedirectMatch 404 /\.git
+RedirectMatch 404 /(README\.md|\.gitignore|scripts/|\.github/)
+
+# Página de inicio
+DirectoryIndex index.html
