@@ -3,88 +3,117 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contáctanos | Red de Salud Huaylas Norte</title>
-  <meta name="description" content="Directorio, mapa y formulario de contacto">
+  <title>Contáctanos - Red de Salud Huaylas Norte</title>
+  <meta name="description" content="Directorio, ubicación y formulario de contacto">
   <link rel="icon" href="img/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/estilos.css">
 </head>
-<body data-pagina="contactanos">
-  <header class="encabezado">
+<body>
+  <div class="barra-superior">
     <div class="contenedor">
-      <a class="marca" href="index.html">
-        <img src="img/logo.svg" alt="" width="40" height="40">
-        <span>Red de Salud Huaylas Norte<small>Dirección de Red · Caraz</small></span>
-      </a>
-      <button class="boton-menu" type="button" aria-expanded="false" aria-controls="menu-principal">☰ Menú</button>
-      <nav class="menu" id="menu-principal" aria-label="Menú principal">
-        <ul>
-          <li><a href="index.html">Inicio</a></li>
-          <li><a href="noticias.html">Noticias</a></li>
-          <li><a href="cronograma.html">Cronograma</a></li>
-          <li><a href="contactanos.html" aria-current="page">Contáctanos</a></li>
-        </ul>
-      </nav>
+      <span>Gobierno Regional de Áncash &nbsp;|&nbsp; Dirección Regional de Salud Áncash</span>
+      <span id="fecha-hoy"></span>
+    </div>
+  </div>
+
+  <header class="cabecera">
+    <div class="contenedor">
+      <a class="logo" href="index.html"><img src="img/logo.svg" alt="Logo de la Red de Salud Huaylas Norte"></a>
+      <div class="nombre-inst">
+        <h1>Dirección de Red de Salud Huaylas Norte</h1>
+        <p>Unidad Ejecutora Salud Caraz</p>
+      </div>
+      <div class="cabecera-contacto">Central telefónica<br><strong>(043) 391 001</strong></div>
     </div>
   </header>
 
-  <main class="contenedor">
-    <h1 class="titulo-pagina">Contáctanos</h1>
-    <p class="descripcion-pagina">Directorio de áreas y establecimientos, ubicación de la sede y formulario de consultas.</p>
-    <div class="dos-columnas">
-      <section class="seccion">
-        <h2>Directorio</h2>
+  <nav class="menu-principal">
+    <div class="contenedor">
+      <button class="boton-menu" type="button" aria-expanded="false">&#9776; Menú</button>
+      <ul class="menu">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="noticias.html">Noticias</a></li>
+        <li><a href="cronograma.html">Cronograma</a></li>
+        <li><a href="contactanos.html" class="activo" aria-current="page">Contáctanos</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="contenedor contenido">
+    <p class="ruta"><a href="index.html">Inicio</a> &gt; Contáctanos</p>
+    <h2>Contáctanos</h2>
+
+    <div class="dos-col">
+      <section class="col-principal">
+        <div class="sede">
+          <p><strong>Sede central</strong></p>
+          <p>Jr. Mariano Melgar N.º 114, Caraz - Huaylas, Áncash</p>
+          <p>Atención: lunes a viernes de 8:00 a.m. a 4:45 p.m.</p>
+        </div>
+
+        <h2 class="titulo-seccion">Directorio</h2>
         <table class="tabla-directorio">
           <thead><tr><th>Área o establecimiento</th><th>Teléfono</th><th>Horario</th></tr></thead>
           <tbody>
-            <tr><td>Mesa de partes – Sede de la Red</td><td>(043) 391 001</td><td>Lun–vie, 8:00–16:45</td></tr>
-            <tr><td>Estadística e Informática</td><td>(043) 391 002</td><td>Lun–vie, 8:00–16:45</td></tr>
-            <tr><td>Salud de las Personas</td><td>(043) 391 003</td><td>Lun–vie, 8:00–16:45</td></tr>
-            <tr><td>Recursos Humanos (convocatorias)</td><td>(043) 391 004</td><td>Lun–vie, 8:00–16:45</td></tr>
-            <tr><td>Emergencias – Hospital de Caraz</td><td>(043) 391 100</td><td>24 horas</td></tr>
+            <tr><td>Mesa de partes - Sede de la Red</td><td>(043) 391 001</td><td>Lun. a vie., 8:00 - 16:45</td></tr>
+            <tr><td>Estadística e Informática</td><td>(043) 391 002</td><td>Lun. a vie., 8:00 - 16:45</td></tr>
+            <tr><td>Salud de las Personas</td><td>(043) 391 003</td><td>Lun. a vie., 8:00 - 16:45</td></tr>
+            <tr><td>Recursos Humanos (convocatorias)</td><td>(043) 391 004</td><td>Lun. a vie., 8:00 - 16:45</td></tr>
+            <tr><td>Emergencias - Hospital de Caraz</td><td>(043) 391 100</td><td>24 horas</td></tr>
           </tbody>
         </table>
-        <p class="descripcion-pagina"><small>Números referenciales del prototipo; se reemplazan por los oficiales al publicar.</small></p>
-        <h2>Ubicación de la sede</h2>
-        <iframe class="mapa" title="Mapa de la sede en Caraz" loading="lazy"
+        <p class="nota">Números referenciales del prototipo.</p>
+
+        <iframe class="mapa" title="Ubicación de la sede en Caraz" loading="lazy"
           src="https://www.openstreetmap.org/export/embed.html?bbox=-77.8186%2C-9.0538%2C-77.8026%2C-9.0418&amp;layer=mapnik&amp;marker=-9.0478%2C-77.8106"></iframe>
       </section>
-      <section class="seccion">
-        <h2>Escríbenos</h2>
-        <form class="formulario" id="formulario-contacto" novalidate data-destino="contacto@ejemplo.gob.pe">
-          <label>Nombre completo
-            <input name="nombre" type="text" autocomplete="name">
-            <span class="error" data-error="nombre"></span>
-          </label>
-          <label>Correo electrónico
-            <input name="correo" type="email" autocomplete="email">
-            <span class="error" data-error="correo"></span>
-          </label>
-          <label>Asunto
-            <select name="asunto">
-              <option value="">Seleccione…</option>
-              <option>Consulta sobre una campaña</option>
-              <option>Consulta sobre una convocatoria</option>
-              <option>Sugerencia</option>
-            </select>
-            <span class="error" data-error="asunto"></span>
-          </label>
-          <label>Mensaje
-            <textarea name="mensaje" rows="4"></textarea>
-            <span class="error" data-error="mensaje"></span>
-          </label>
-          <button class="boton" type="submit">Enviar consulta</button>
-          <div id="aviso-formulario" role="status"></div>
-        </form>
-      </section>
+
+      <aside class="col-lateral">
+        <div class="bloque">
+          <h3>Envíenos su consulta</h3>
+          <form class="formulario" id="formulario-contacto" novalidate data-destino="contacto@ejemplo.gob.pe">
+            <label>Nombres y apellidos
+              <input name="nombre" type="text" autocomplete="name">
+              <span class="error" data-error="nombre"></span>
+            </label>
+            <label>Correo electrónico
+              <input name="correo" type="email" autocomplete="email">
+              <span class="error" data-error="correo"></span>
+            </label>
+            <label>Asunto
+              <select name="asunto">
+                <option value="">-- Seleccione --</option>
+                <option>Consulta sobre una campaña</option>
+                <option>Consulta sobre una convocatoria</option>
+                <option>Sugerencia</option>
+              </select>
+              <span class="error" data-error="asunto"></span>
+            </label>
+            <label>Mensaje
+              <textarea name="mensaje" rows="5"></textarea>
+              <span class="error" data-error="mensaje"></span>
+            </label>
+            <button class="boton" type="submit">Enviar consulta</button>
+            <div id="aviso-formulario" role="status"></div>
+          </form>
+        </div>
+      </aside>
     </div>
   </main>
 
   <footer class="pie">
     <div class="contenedor">
-      <p>Dirección de Red de Salud Huaylas Norte · Jr. Mariano Melgar N.º 114, Caraz – Huaylas, Áncash</p>
-      <p>Prototipo académico · <span id="version">v1.1.1</span></p>
+      <div>
+        <p><strong>Dirección de Red de Salud Huaylas Norte</strong></p>
+        <p>Jr. Mariano Melgar N.º 114, Caraz - Huaylas, Áncash</p>
+        <p>Central telefónica: (043) 391 001</p>
+      </div>
+      <div>
+        <p>Prototipo académico - <span id="version">v1.1.1</span></p>
+      </div>
     </div>
   </footer>
+
   <script src="js/main.js"></script>
 </body>
 </html>

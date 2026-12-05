@@ -3,59 +3,91 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Inicio | Red de Salud Huaylas Norte</title>
-  <meta name="description" content="Portal informativo de la Red de Salud Huaylas Norte">
+  <title>Inicio - Red de Salud Huaylas Norte</title>
+  <meta name="description" content="Portal informativo de la Dirección de Red de Salud Huaylas Norte">
   <link rel="icon" href="img/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/estilos.css">
 </head>
-<body data-pagina="inicio">
-  <header class="encabezado">
+<body>
+  <div class="barra-superior">
     <div class="contenedor">
-      <a class="marca" href="index.html">
-        <img src="img/logo.svg" alt="" width="40" height="40">
-        <span>Red de Salud Huaylas Norte<small>Dirección de Red · Caraz</small></span>
-      </a>
-      <button class="boton-menu" type="button" aria-expanded="false" aria-controls="menu-principal">☰ Menú</button>
-      <nav class="menu" id="menu-principal" aria-label="Menú principal">
-        <ul>
-          <li><a href="index.html" aria-current="page">Inicio</a></li>
-          <li><a href="noticias.html">Noticias</a></li>
-          <li><a href="cronograma.html">Cronograma</a></li>
-          <li><a href="contactanos.html">Contáctanos</a></li>
-        </ul>
-      </nav>
+      <span>Gobierno Regional de Áncash &nbsp;|&nbsp; Dirección Regional de Salud Áncash</span>
+      <span id="fecha-hoy"></span>
+    </div>
+  </div>
+
+  <header class="cabecera">
+    <div class="contenedor">
+      <a class="logo" href="index.html"><img src="img/logo.svg" alt="Logo de la Red de Salud Huaylas Norte"></a>
+      <div class="nombre-inst">
+        <h1>Dirección de Red de Salud Huaylas Norte</h1>
+        <p>Unidad Ejecutora Salud Caraz</p>
+      </div>
+      <div class="cabecera-contacto">Central telefónica<br><strong>(043) 391 001</strong></div>
     </div>
   </header>
 
-  <section class="portada">
+  <nav class="menu-principal">
     <div class="contenedor">
-      <h1>Información de salud de la Red, en un solo lugar</h1>
-      <p>Noticias, campañas, convocatorias y el cronograma de actividades de los establecimientos de la Red de Salud Huaylas Norte, junto con el directorio para comunicarse con cada área.</p>
-      <div class="accesos">
-        <a class="acceso" href="noticias.html"><strong>📰 Noticias</strong><span>Campañas, convocatorias y comunicados</span></a>
-        <a class="acceso" href="cronograma.html"><strong>📅 Cronograma</strong><span>Actividades por mes y establecimiento</span></a>
-        <a class="acceso" href="contactanos.html"><strong>📞 Contáctanos</strong><span>Directorio, mapa y formulario</span></a>
-      </div>
+      <button class="boton-menu" type="button" aria-expanded="false">&#9776; Menú</button>
+      <ul class="menu">
+        <li><a href="index.html" class="activo" aria-current="page">Inicio</a></li>
+        <li><a href="noticias.html">Noticias</a></li>
+        <li><a href="cronograma.html">Cronograma</a></li>
+        <li><a href="contactanos.html">Contáctanos</a></li>
+      </ul>
     </div>
-  </section>
+  </nav>
 
-  <main class="contenedor">
-    <section class="seccion">
-      <h2>Últimas noticias</h2>
-      <div class="rejilla" id="lista-noticias" data-limite="3"></div>
-    </section>
-    <section class="seccion">
-      <h2>Próximas actividades</h2>
-      <div class="lista-actividades" id="lista-actividades" data-limite="3" data-proximas="true"></div>
-    </section>
+  <main class="contenedor contenido">
+    <div class="bienvenida">
+      <h2>Bienvenido al portal informativo</h2>
+      <p>Aquí encontrará las noticias y comunicados de la Red, las campañas de salud, el cronograma de actividades de
+        nuestros establecimientos y los teléfonos de cada área.</p>
+    </div>
+
+    <div class="dos-col">
+      <section class="col-principal">
+        <h2 class="titulo-seccion">Últimas noticias</h2>
+        <div id="lista-noticias" data-limite="3"></div>
+        <p class="ver-mas"><a href="noticias.html">Ver todas las noticias &raquo;</a></p>
+      </section>
+
+      <aside class="col-lateral">
+        <div class="bloque">
+          <h3>Próximas actividades</h3>
+          <div id="lista-actividades" class="lista-act" data-limite="3" data-proximas="true"></div>
+          <a href="cronograma.html">Ver cronograma completo &raquo;</a>
+        </div>
+        <div class="bloque">
+          <h3>Enlaces de interés</h3>
+          <ul class="enlaces">
+            <li><a href="https://www.gob.pe/minsa" target="_blank" rel="noopener">Ministerio de Salud</a></li>
+            <li><a href="https://www.gob.pe/sis" target="_blank" rel="noopener">Seguro Integral de Salud (SIS)</a></li>
+            <li><a href="https://www.transparencia.gob.pe" target="_blank" rel="noopener">Portal de Transparencia Estándar</a></li>
+          </ul>
+        </div>
+        <div class="bloque">
+          <h3>Horario de atención</h3>
+          <p>Lunes a viernes<br>8:00 a.m. a 4:45 p.m.</p>
+        </div>
+      </aside>
+    </div>
   </main>
 
   <footer class="pie">
     <div class="contenedor">
-      <p>Dirección de Red de Salud Huaylas Norte · Jr. Mariano Melgar N.º 114, Caraz – Huaylas, Áncash</p>
-      <p>Prototipo académico · <span id="version">v1.1.1</span></p>
+      <div>
+        <p><strong>Dirección de Red de Salud Huaylas Norte</strong></p>
+        <p>Jr. Mariano Melgar N.º 114, Caraz - Huaylas, Áncash</p>
+        <p>Central telefónica: (043) 391 001</p>
+      </div>
+      <div>
+        <p>Prototipo académico - <span id="version">v1.1.1</span></p>
+      </div>
     </div>
   </footer>
+
   <script src="js/main.js"></script>
 </body>
 </html>
