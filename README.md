@@ -45,6 +45,7 @@ Los datos se leen con `fetch`, por lo que el sitio debe abrirse desde un servido
 | `hotfix/*` | Correcciones urgentes sobre `main` |
 
 ## Versiones
+- **v1.1.1** – En Inicio, «Próximas actividades» muestra solo las actividades desde la fecha actual (INC-05).
 
 - **v1.1.0** – Publica la noticia del tamizaje por el Día Mundial del Sida.
 - **v1.0.1** – Corrige el desfase de un día en las fechas, el mensaje del cronograma sin resultados y la validación de nombres vacíos.
