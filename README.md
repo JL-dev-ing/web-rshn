@@ -4,6 +4,9 @@ Sitio estático (HTML5, CSS3 y JavaScript, sin frameworks) con tres módulos:
 **Noticias**, **Cronograma de actividades** y **Contáctanos**. Proyecto del curso
 Herramientas de Desarrollo (UTP, 2026 – Ciclo 2 Agosto).
 
+- Sitio en línea: https://jl-dev-ing.github.io/web-rshn/
+- Repositorio: https://github.com/JL-dev-ing/web-rshn
+
 ## Estructura
 
 ```
@@ -45,8 +48,8 @@ Los datos se leen con `fetch`, por lo que el sitio debe abrirse desde un servido
 | `hotfix/*` | Correcciones urgentes sobre `main` |
 
 ## Versiones
-- **v1.1.1** – En Inicio, «Próximas actividades» muestra solo las actividades desde la fecha actual (INC-05).
 
+- **v1.1.1** – En Inicio, «Próximas actividades» muestra solo las actividades desde la fecha actual (INC-05).
 - **v1.1.0** – Publica la noticia del tamizaje por el Día Mundial del Sida.
 - **v1.0.1** – Corrige el desfase de un día en las fechas, el mensaje del cronograma sin resultados y la validación de nombres vacíos.
 - **v1.0.0** – Primera versión estable: Noticias, Cronograma y Contáctanos.
