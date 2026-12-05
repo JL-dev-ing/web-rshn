@@ -133,7 +133,12 @@ async function iniciarCronograma() {
   const contenedor = document.querySelector("#lista-actividades");
   if (!contenedor) return;
   try {
+    // En Inicio (data-proximas="true") solo se muestran las actividades desde hoy.
+    const hoy = new Date();
+    hoy.setHours(0, 0, 0, 0);
+    const soloProximas = contenedor.dataset.proximas === "true";
     const actividades = (await cargarDatos("actividades.json"))
+      .filter((a) => !soloProximas || crearFecha(a.fecha) >= hoy)
       .sort((a, b) => crearFecha(a.fecha) - crearFecha(b.fecha));
     const selectorMes = document.querySelector("#filtro-mes");
     const selectorEst = document.querySelector("#filtro-establecimiento");
@@ -153,7 +158,9 @@ async function iniciarCronograma() {
         (est === "todos" || a.establecimiento === est));
       contenedor.innerHTML = filtradas.length
         ? filtradas.slice(0, limite).map(filaActividad).join("")
-        : `<p class="mensaje-vacio">No hay actividades programadas para el mes y el establecimiento elegidos.</p>`;
+        : `<p class="mensaje-vacio">${soloProximas
+          ? "No hay actividades próximas programadas."
+          : "No hay actividades programadas para el mes y el establecimiento elegidos."}</p>`;
     };
 
     [selectorMes, selectorEst].forEach((s) => s && s.addEventListener("change", pintar));
