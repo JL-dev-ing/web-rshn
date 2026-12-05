@@ -49,6 +49,7 @@ Los datos se leen con `fetch`, por lo que el sitio debe abrirse desde un servido
 
 ## Versiones
 
+- **v1.2.0** – Nuevo diseño del portal: barra superior, columna lateral en Inicio, noticias en lista y cronograma en tabla.
 - **v1.1.1** – En Inicio, «Próximas actividades» muestra solo las actividades desde la fecha actual (INC-05).
 - **v1.1.0** – Publica la noticia del tamizaje por el Día Mundial del Sida.
 - **v1.0.1** – Corrige el desfase de un día en las fechas, el mensaje del cronograma sin resultados y la validación de nombres vacíos.
